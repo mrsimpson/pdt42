@@ -6,10 +6,12 @@ export default defineConfig({
     dts: false,
     // Start from an empty bundle: the web app is copied in again below, and hashed assets of
     // earlier builds would otherwise be published too.
-    clean: ["dist/cli.mjs", "dist/web", "dist/web-single"],
+    clean: ["dist/*.mjs", "dist/web", "dist/web-single"],
     deps: {
+      // Everything is bundled, so the CLI installs no packages. Of @cli42/lib only what
+      // pdt42 uses ends up here — not Mermaid, whose syntax check it does not need.
       onlyBundle: false,
-      alwaysBundle: ["@pdt42/core"],
+      alwaysBundle: ["@pdt42/core", "@cli42/lib"],
     },
     inputOptions: {
       // An import the bundler cannot resolve stays external and breaks the published CLI.
