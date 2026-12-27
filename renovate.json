@@ -1,4 +1,13 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["local>mrsimpson/renovate-config"]
+  "extends": ["local>mrsimpson/renovate-config"],
+  "packageRules": [
+    {
+      "description": "The CLI bundles @cli42/lib (the shared engine), so an update only reaches users with a release: the fix(deps) commit triggers one.",
+      "matchPackageNames": ["@cli42/lib"],
+      "rangeStrategy": "bump",
+      "semanticCommitType": "fix",
+      "semanticCommitScope": "deps"
+    }
+  ]
 }
